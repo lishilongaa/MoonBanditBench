@@ -33,11 +33,29 @@ pub fn RegretPoint::to_csv_row(self : RegretPoint) -> String {
   builder.to_string()
 }
 
+fn csv_escape(value : String) -> String {
+  if value.contains(",") || value.contains("\"") || value.contains("\n") {
+    let builder = @builtin.StringBuilder()
+    builder.write_string("\"")
+    for ch in value.to_iter() {
+      if ch == '"' {
+        builder.write_string("\"\"")
+      } else {
+        builder.write_char(ch)
+      }
+    }
+    builder.write_string("\"")
+    builder.to_string()
+  } else {
+    value
+  }
+}
+
 pub fn export_regret_csv(policy : String, trace : Array[RegretPoint]) -> String {
   let builder = @builtin.StringBuilder()
   builder.write_string("policy,round,arm,reward,expected_best,cumulative_reward,cumulative_regret\n")
   for point in trace {
-    builder.write_string(policy)
+    builder.write_string(csv_escape(policy))
     builder.write_string(",")
     builder.write_string(point.to_csv_row())
     builder.write_string("\n")
