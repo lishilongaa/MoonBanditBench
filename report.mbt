@@ -35,15 +35,10 @@ pub fn RegretPoint::to_csv_row(self : RegretPoint) -> String {
 
 fn csv_escape(value : String) -> String {
   if value.contains(",") || value.contains("\"") || value.contains("\n") {
+    let escaped = value.replace_all(old="\"", new="\"\"")
     let builder = @builtin.StringBuilder()
     builder.write_string("\"")
-    for ch in value.to_iter() {
-      if ch == '"' {
-        builder.write_string("\"\"")
-      } else {
-        builder.write_char(ch)
-      }
-    }
+    builder.write_string(escaped)
     builder.write_string("\"")
     builder.to_string()
   } else {
