@@ -85,6 +85,16 @@ pub fn LinearContextualEnv::expected_reward(
   sigmoid(dot(self.weights[arm], context))
 }
 
+pub fn LinearContextualEnv::sample_reward(
+  self : LinearContextualEnv,
+  arm : Int,
+  context : Array[Double],
+  rng : @random.Rand,
+) -> Double {
+  let mean = self.expected_reward(arm, context)
+  if rng.double() < mean { 1.0 } else { 0.0 }
+}
+
 pub fn LinearContextualEnv::best_expected_reward(
   self : LinearContextualEnv,
   context : Array[Double],
@@ -119,6 +129,7 @@ pub fn run_linucb(env : LinearContextualEnv, alpha~ : Double) -> BanditReport {
   let arm_count = env.arm_count()
   let dim = env.dimension()
   let round_count = env.round_count()
+  let rng = @random.Rand::new()
   let a_inv = Array::makei(arm_count, fn(_) { matrix_identity(dim) })
   let b = Array::makei(arm_count, fn(_) { Array::make(dim, 0.0) })
   let trace = create_empty_trace()
@@ -137,7 +148,7 @@ pub fn run_linucb(env : LinearContextualEnv, alpha~ : Double) -> BanditReport {
       }
     }
 
-    let reward = env.expected_reward(chosen_arm, context)
+    let reward = env.sample_reward(chosen_arm, context, rng)
     let best_expected = env.best_expected_reward(context)
     linucb_update(a_inv[chosen_arm], b[chosen_arm], context, reward)
     total_reward = total_reward + reward
