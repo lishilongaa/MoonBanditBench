@@ -11,6 +11,7 @@ fn main {
   println(@bench.summarize_report(ucb))
   println(@bench.summarize_report(ts))
   println(@bench.summarize_report(contextual))
+  println(epsilon.compact_line())
   println("")
   println("Markdown preview")
   println(epsilon.to_markdown())

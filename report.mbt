@@ -98,3 +98,13 @@ pub fn BanditReport::to_markdown(self : BanditReport) -> String {
   builder.write_string(self.trace.length().to_string())
   builder.to_string()
 }
+
+pub fn BanditReport::compact_line(self : BanditReport) -> String {
+  let builder = @builtin.StringBuilder()
+  builder.write_string(self.policy)
+  builder.write_string(" -> reward=")
+  builder.write_string(self.total_reward.to_string())
+  builder.write_string(", regret=")
+  builder.write_string(self.total_regret.to_string())
+  builder.to_string()
+}
