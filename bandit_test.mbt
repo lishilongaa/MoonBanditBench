@@ -14,3 +14,11 @@ test "ucb1 and thompson sampling both run" {
   @test.assert_eq(ucb.total_regret >= 0.0, true)
   @test.assert_eq(ts.total_regret >= 0.0, true)
 }
+
+test "report markdown and csv stay readable" {
+  let report = run_epsilon_greedy(demo_bernoulli_env(), rounds=12, epsilon=0.2)
+  let markdown = report.to_markdown()
+  @test.assert_eq(markdown.contains("epsilon-greedy"), true)
+  @test.assert_eq(markdown.contains("total regret"), true)
+  @test.assert_eq(report.csv.contains("policy,round,arm"), true)
+}
