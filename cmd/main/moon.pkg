@@ -1,0 +1,7 @@
+import {
+  "moonbanditbench" @bench,
+}
+
+options(
+  "is-main": true,
+)

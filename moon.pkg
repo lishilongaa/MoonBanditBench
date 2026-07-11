@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/builtin" @builtin,
+  "moonbitlang/core/math" @math,
+  "moonbitlang/core/random" @random,
+}
+
+import {
+  "moonbitlang/core/test" @test,
+} for "test"
