@@ -10,7 +10,7 @@ Status as of the current local repository state.
 - [x] Tests pass locally with `moon test`
 - [x] Demo runs locally with `moon run cmd/main`
 - [x] Default branch is `main`
-- [x] Git history exists and currently has 1 commit
+- [x] Git history exists and has multiple focused commits
 - [x] MoonBit source scale is reasonable for a competition entry
 - [x] Source provenance is documented as original work
 
@@ -18,13 +18,14 @@ Status as of the current local repository state.
 
 - MoonBit files: 6
 - MoonBit lines: 501
-- Latest commit: `faea5ce`
+- Latest commit: `1cb6c6b`
 
 ## Still to do after publishing
 
-- [ ] Add the final GitHub repository URL to `moon.mod` if desired
+- [x] Add the final GitHub repository URL to `README.md`
 - [ ] Add the real remote and confirm the remote default branch on GitHub
-- [ ] Replace the GitHub note in `README.md` with the real repo link
+- [x] Replace the GitHub note in `README.md` with the real repo link
+- [ ] Verify both remotes after pushing
 
 ## Notes
 
