@@ -76,3 +76,25 @@ pub fn summarize_report(report : BanditReport) -> String {
   builder.write_string(report.total_regret.to_string())
   builder.to_string()
 }
+
+pub fn BanditReport::to_markdown(self : BanditReport) -> String {
+  let builder = @builtin.StringBuilder()
+  builder.write_string("### ")
+  builder.write_string(self.policy)
+  builder.write_string("\n")
+  builder.write_string("- rounds: ")
+  builder.write_string(self.rounds.to_string())
+  builder.write_string("\n")
+  builder.write_string("- arms: ")
+  builder.write_string(self.arms.to_string())
+  builder.write_string("\n")
+  builder.write_string("- total reward: ")
+  builder.write_string(self.total_reward.to_string())
+  builder.write_string("\n")
+  builder.write_string("- total regret: ")
+  builder.write_string(self.total_regret.to_string())
+  builder.write_string("\n")
+  builder.write_string("- csv rows: ")
+  builder.write_string(self.trace.length().to_string())
+  builder.to_string()
+}
