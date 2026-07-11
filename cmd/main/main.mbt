@@ -12,6 +12,9 @@ fn main {
   println(@bench.summarize_report(ts))
   println(@bench.summarize_report(contextual))
   println("")
+  println("Markdown preview")
+  println(epsilon.to_markdown())
+  println("")
   println("CSV preview")
   println(epsilon.csv)
 }
