@@ -18,7 +18,7 @@ Status as of the current local repository state.
 
 - MoonBit files: 6
 - MoonBit lines: 501
-- Latest commit: `1cb6c6b`
+- Latest commit: `a5a2b6c`
 
 ## Still to do after publishing
 
