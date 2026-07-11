@@ -1,6 +1,11 @@
 # MoonBanditBench
 
-MoonBanditBench is a MoonBit library for online decision making and bandit-style experimentation.
+MoonBanditBench is a MoonBit library for strategy comparison and result export.
+
+Project links:
+
+- GitHub: https://github.com/lishilongaa/MoonBanditBench
+- GitLink: https://gitlink.org.cn/lsllsl78/moonbanditbench
 
 It currently includes:
 
